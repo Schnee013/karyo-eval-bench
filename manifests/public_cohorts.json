@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "non_clinical_zero_phi": true,
+  "cohorts": [
+    {
+      "cohort_id": "autokary2022",
+      "name": "AutoKary2022",
+      "citation": "You et al., arXiv:2303.15839",
+      "upstream_url": "https://arxiv.org/abs/2303.15839",
+      "grouping_unit": "donor_id",
+      "verified_annotations": [
+        "instance_polygon_mask",
+        "homolog_class_24"
+      ],
+      "hygiene_rules": {
+        "masked_upstream_error_labels": [-1, 119],
+        "centromere_or_polarity_scored": false
+      },
+      "primary_endpoint": "whole_spread_exact_class_multiset_wcr_iou_0.80"
+    },
+    {
+      "cohort_id": "tseng_cil_54816",
+      "name": "Tseng / CIL:54816 Cross-Stain Spreads",
+      "citation": "Tseng et al., Scientific Data 2023 (doi:10.1038/s41597-023-02003-7)",
+      "upstream_url": "https://doi.org/10.1038/s41597-023-02003-7",
+      "license": "CC BY 3.0",
+      "spread_count": 200,
+      "verified_annotations": [
+        "horizontal_bounding_box",
+        "homolog_class_24",
+        "image_level_abnormality_flag"
+      ],
+      "hygiene_rules": {
+        "disable_cil_empirical_priors": true,
+        "centromere_or_polarity_scored": false
+      },
+      "primary_endpoint": "cross_stain_box_wcr_iou_0.50_and_anomaly_deferral_recall"
+    },
+    {
+      "cohort_id": "remya_overlap_v1",
+      "name": "Remya Touching and Overlapping Chromosome Pairs v1",
+      "citation": "Remya et al., Mendeley Data v1 (doi:10.17632/h5b3zbtw8v.1)",
+      "upstream_url": "https://doi.org/10.17632/h5b3zbtw8v.1",
+      "license": "CC BY 4.0",
+      "cluster_count": 500,
+      "verified_annotations": [
+        "chromosome_1_mask",
+        "chromosome_2_mask",
+        "shared_overlap_mask"
+      ],
+      "hygiene_rules": {
+        "centromere_or_polarity_scored": false
+      },
+      "primary_endpoint": "permutation_invariant_pairwise_min_iou_0.80_and_overlap_dice"
+    }
+  ]
+}

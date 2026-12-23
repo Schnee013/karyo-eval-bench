@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Schnee013/karyo-eval-bench/schemas/conservation_receipt.schema.json",
+  "title": "WholeCellConservationReceipt",
+  "description": "Deterministic whole-cell object bijection, augmented (N + K_h) x (N + K_h) assignment, near-tie retention, and scoped ISCN 2024 release receipt.",
+  "type": "object",
+  "required": [
+    "spread_id",
+    "upstream_object_sha256",
+    "assigned_slots",
+    "missing_slot_dummies",
+    "unassigned_anomaly_dummies",
+    "unresolved_review_flags",
+    "best_cost",
+    "second_best_cost",
+    "near_tied_hypotheses",
+    "iscn_2024_string",
+    "release_outcome"
+  ],
+  "properties": {
+    "spread_id": { "type": "string", "minLength": 1 },
+    "upstream_object_sha256": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "assigned_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["object_sha256", "homolog_class", "view_mode", "arc_len_drift_pct", "median_width_drift_pct", "ci_drift_pp"],
+        "properties": {
+          "object_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "homolog_class": {
+            "type": "string",
+            "enum": [
+              "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
+              "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "X", "Y"
+            ]
+          },
+          "view_mode": { "type": "string", "enum": ["straightened_centerline", "rigid_fallback"] },
+          "arc_len_drift_pct": { "type": "number", "minimum": 0 },
+          "median_width_drift_pct": { "type": "number", "minimum": 0 },
+          "ci_drift_pp": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "missing_slot_dummies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unassigned_anomaly_dummies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["object_sha256", "reason"],
+        "properties": {
+          "object_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "reason": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolved_review_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "best_cost": { "type": "number" },
+    "second_best_cost": { "type": ["number", "null"] },
+    "near_tied_hypotheses": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "iscn_2024_string": { "type": "string", "minLength": 1 },
+    "release_outcome": {
+      "type": "string",
+      "enum": [
+        "pipeline_error",
+        "abstained_to_review",
+        "released_incorrect",
+        "released_correct",
+        "released_unqualified_normal"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

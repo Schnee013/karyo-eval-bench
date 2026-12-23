@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Schnee013/karyo-eval-bench/schemas/vision_arbiter_contract.schema.json",
+  "title": "VisionArbiterNativeCropContract",
+  "description": "Bounded native-resolution crop request and split-vs-abstention decision schema for Track 1 multimodal visual arbitration.",
+  "type": "object",
+  "required": [
+    "image_id",
+    "cluster_id",
+    "crop_calls",
+    "decision",
+    "source_mask_sha256"
+  ],
+  "properties": {
+    "image_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cluster_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_mask_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "crop_calls": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "width", "height", "native_scale"],
+        "properties": {
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 },
+          "width": { "type": "integer", "minimum": 8 },
+          "height": { "type": "integer", "minimum": 8 },
+          "native_scale": { "type": "boolean", "const": true }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["validated_split", "Option_U"]
+        },
+        "selected_hypothesis_id": {
+          "type": "string"
+        },
+        "review_flag_reason": {
+          "type": "string"
+        },
+        "pixel_anchor_bbox": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "action": { "const": "validated_split" } }
+          },
+          "then": {
+            "required": ["selected_hypothesis_id"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "action": { "const": "Option_U" } }
+          },
+          "then": {
+            "required": ["review_flag_reason", "pixel_anchor_bbox"]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
