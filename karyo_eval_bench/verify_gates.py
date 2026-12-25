@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-import argparse
 from collections import Counter
 from dataclasses import dataclass
 import hashlib
+import json
+import math
 import re
-import sys
+from functools import lru_cache
 from typing import Any, Mapping, Sequence
+
+from ._resources import benchmark_root
+from ._schema import schema_violations
 
 AUTOSOMES: tuple[str, ...] = tuple(str(i) for i in range(1, 23))
 VALID_CLASSES: frozenset[str] = frozenset((*AUTOSOMES, "X", "Y"))
@@ -44,7 +48,7 @@ def verify_sha256_bijection(
         ("unassigned_anomaly", unassigned_anomaly_ids),
     ):
         for oid in seq:
-            if not SHA256_RE.match(oid):
+            if not isinstance(oid, str) or not SHA256_RE.fullmatch(oid):
                 violations.append(f"invalid_sha256_format:{label}:{oid}")
 
     if len(set(upstream_ids)) != len(upstream_ids):
@@ -138,9 +142,19 @@ def verify_augmented_conservation_and_iscn(
         else:
             observed_counts[h_cls] += 1
 
-    normal_match = SCOPED_NORMAL_ISCN_RE.match(iscn_str)
+    if len(set(near_ties)) != len(near_ties):
+        violations.append("duplicate_near_tied_hypotheses")
+    if len(set(missing_dummies)) != len(missing_dummies):
+        violations.append("duplicate_missing_slot_dummies")
+    if outcome == "abstained_to_review" and not (missing_dummies or anomaly_dummies or review_flags or "?" in iscn_str):
+        violations.append("abstention_without_review_evidence")
+    releases = {"released_unqualified_normal", "released_correct", "released_incorrect"}
+    if outcome in releases and (missing_dummies or anomaly_dummies or review_flags or "?" in iscn_str):
+        violations.append("release_over_unresolved_evidence")
+
+    normal_match = SCOPED_NORMAL_ISCN_RE.fullmatch(iscn_str)
     is_unqualified_normal_release = outcome == "released_unqualified_normal" or (
-        outcome == "released_correct" and normal_match is not None
+        outcome in releases and normal_match is not None
     )
 
     if is_unqualified_normal_release:
@@ -166,11 +180,34 @@ def verify_augmented_conservation_and_iscn(
     return GateCheckResult(passed=not violations, violations=tuple(violations))
 
 
+@lru_cache(maxsize=2)
+def _load_schema(name):
+    path = benchmark_root() / "schemas" / name
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _structure(document, schema):
+    if not isinstance(document, Mapping):
+        return ("schema_type:$:object",)
+    return tuple(schema_violations(dict(document), _load_schema(schema)))
+
+
+def verify_crop_contract(document: Mapping[str, Any]) -> GateCheckResult:
+    """Validate the native crop budget and decision-specific required fields."""
+    violations = _structure(document, "vision_arbiter_contract.schema.json")
+    return GateCheckResult(not violations, violations)
+
+
 def verify_receipt(
     receipt: Mapping[str, Any],
     near_tie_epsilon: float = 1e-6,
 ) -> GateCheckResult:
     """Run all deterministic conservation, geometry, and ISCN release gates on one spread receipt."""
+    if not math.isfinite(near_tie_epsilon) or near_tie_epsilon < 0:
+        return GateCheckResult(False, ("invalid_near_tie_epsilon",))
+    structural = _structure(receipt, "conservation_receipt.schema.json")
+    if structural:
+        return GateCheckResult(False, structural)
     upstream_ids = [str(x) for x in receipt.get("upstream_object_sha256", [])]
     assigned_slots = list(receipt.get("assigned_slots", []))
     assigned_ids = [str(s.get("object_sha256", "")) for s in assigned_slots]
@@ -217,21 +254,9 @@ def build_valid_46xy_fixture() -> dict[str, Any]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify deterministic karyo-eval-bench gates.")
-    parser.add_argument("--selftest", action="store_true", help="Run built-in deterministic sanity checks.")
-    args = parser.parse_args(argv)
+    from .__main__ import main as cli_main
 
-    if args.selftest:
-        fixture = build_valid_46xy_fixture()
-        res = verify_receipt(fixture)
-        if not res.passed:
-            print(f"SELFTEST FAILED: {res.violations}", file=sys.stderr)
-            return 1
-        print("SELFTEST PASSED: valid 46,XY conservation receipt verified cleanly.")
-        return 0
-
-    parser.print_help()
-    return 0
+    return cli_main(argv)
 
 
 if __name__ == "__main__":

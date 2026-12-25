@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "karyo-eval-bench"
+version = "0.2.0"
+description = "Offline chromosome benchmark ledger and conservation verifier"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[tool.setuptools]
+packages = ["karyo_eval_bench"]
+
+[tool.setuptools.data-files]
+"share/karyo-eval-bench/manifests" = ["manifests/*.json", "manifests/*.csv"]
+"share/karyo-eval-bench/schemas" = ["schemas/*.json"]
+"share/karyo-eval-bench/baselines/phase0_b0_prior_free" = ["baselines/phase0_b0_prior_free/*"]

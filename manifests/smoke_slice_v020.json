@@ -1,0 +1,404 @@
+{
+  "benchmark_version": "0.2.0",
+  "baseline": "B0",
+  "tseng_spreads": [
+    {
+      "spread_id": "1060014",
+      "stratum": "normal",
+      "receipt_sha256": "d1812f054b7597e35161610f31ddd5274fa10ed6b42e3f79f05c0b990ebbf192"
+    },
+    {
+      "spread_id": "1060833",
+      "stratum": "normal",
+      "receipt_sha256": "faaee5fe2ecb62999288ffbf200d4d529ab171e628717df14a1e5adc5b99dada"
+    },
+    {
+      "spread_id": "1060892",
+      "stratum": "normal",
+      "receipt_sha256": "c37c79c99265f8f2c4cf328df4177a4867936043d6351a471227c2e64da0fff5"
+    },
+    {
+      "spread_id": "1071694",
+      "stratum": "normal",
+      "receipt_sha256": "1263deb891778ca07c38b1289bf1d974786a65d9a5f8289f69049a7f07b8c3c8"
+    },
+    {
+      "spread_id": "1071832",
+      "stratum": "normal",
+      "receipt_sha256": "901d4eaa8eca3e487b4ff158954a333a4098a8719e582ea819ab148aed82244a"
+    },
+    {
+      "spread_id": "1080331",
+      "stratum": "structural_abnormality",
+      "receipt_sha256": "e37584953ed121077f6decd304acfbc0adaa47b387b72752dc16fbcb30f08d98"
+    },
+    {
+      "spread_id": "1080431",
+      "stratum": "normal",
+      "receipt_sha256": "e1339dc1e9f87b010c1a73859e503f9e6633d9f874b7363e55ea2b8f33023df1"
+    },
+    {
+      "spread_id": "1080971",
+      "stratum": "normal",
+      "receipt_sha256": "586fe546e3b308a7a51977ba63a0e0523c7a1d178ccd40499e6d3e45f6948d68"
+    },
+    {
+      "spread_id": "1080984",
+      "stratum": "structural_abnormality",
+      "receipt_sha256": "119a2ba2c6db1bae416e0bf51da8580ff6df9eb5c5b341b7b2773875aa921a50"
+    },
+    {
+      "spread_id": "1091012",
+      "stratum": "normal",
+      "receipt_sha256": "1e52353cc0c26908eaefcf2e09b4bbfdcdc384e740e3fce178845c6585a6b908"
+    },
+    {
+      "spread_id": "1091211",
+      "stratum": "normal",
+      "receipt_sha256": "4397f37719d4d9596f5c86cce9fb12987457b5709464172d6cd37c2265cd6047"
+    },
+    {
+      "spread_id": "1091421",
+      "stratum": "numerical_abnormality",
+      "receipt_sha256": "12780781b89fb95b10bc679f51b3fa82da66fa5c91ac6453b18ae9e849f3ee46"
+    },
+    {
+      "spread_id": "1091594",
+      "stratum": "numerical_abnormality",
+      "receipt_sha256": "6fd9acf3389a449ae0354a9fd8d43df0a18c2820b8a1cc3c11a9f0dec48c1826"
+    },
+    {
+      "spread_id": "1100562",
+      "stratum": "normal",
+      "receipt_sha256": "dd7411ee9ea03728c2c2c94f15922e60846271a798f41f582f1a73a431bed097"
+    },
+    {
+      "spread_id": "1100573",
+      "stratum": "normal",
+      "receipt_sha256": "8eb23bba7e5f5682c41e9588639f92377d1f494f5710b3b43ee493d8fc21be8a"
+    },
+    {
+      "spread_id": "1100913",
+      "stratum": "normal",
+      "receipt_sha256": "117a87d68249be67b18ce99cb2b1c9b2dfe8041c8fed7209d70c76d9ba189787"
+    },
+    {
+      "spread_id": "1101024",
+      "stratum": "numerical_abnormality",
+      "receipt_sha256": "afeddb946cbf905fd7b12cf3e0294f730d8e56e205fc50f6c933b813e8bc5d60"
+    },
+    {
+      "spread_id": "1101082",
+      "stratum": "structural_abnormality",
+      "receipt_sha256": "98816fcc23fa5a97e6a1557c51af6a535e7d752023624d997e1c831df1494bae"
+    },
+    {
+      "spread_id": "1101253",
+      "stratum": "numerical_abnormality",
+      "receipt_sha256": "42fda194f4d1c6dec6f3d05249319e5f8b2eeb6642c1412d4ca12a7d320883c4"
+    },
+    {
+      "spread_id": "1101303",
+      "stratum": "structural_abnormality",
+      "receipt_sha256": "9fc0aed30a4b42eed67f35584eb85fa1e01529dc941c7275c80f23e3856fdea0"
+    }
+  ],
+  "remya_clusters": [
+    {
+      "cluster_id": "remya_000",
+      "index": 0
+    },
+    {
+      "cluster_id": "remya_006",
+      "index": 6
+    },
+    {
+      "cluster_id": "remya_040",
+      "index": 40
+    },
+    {
+      "cluster_id": "remya_045",
+      "index": 45
+    },
+    {
+      "cluster_id": "remya_046",
+      "index": 46
+    },
+    {
+      "cluster_id": "remya_086",
+      "index": 86
+    },
+    {
+      "cluster_id": "remya_087",
+      "index": 87
+    },
+    {
+      "cluster_id": "remya_094",
+      "index": 94
+    },
+    {
+      "cluster_id": "remya_099",
+      "index": 99
+    },
+    {
+      "cluster_id": "remya_100",
+      "index": 100
+    },
+    {
+      "cluster_id": "remya_103",
+      "index": 103
+    },
+    {
+      "cluster_id": "remya_124",
+      "index": 124
+    },
+    {
+      "cluster_id": "remya_130",
+      "index": 130
+    },
+    {
+      "cluster_id": "remya_132",
+      "index": 132
+    },
+    {
+      "cluster_id": "remya_140",
+      "index": 140
+    },
+    {
+      "cluster_id": "remya_157",
+      "index": 157
+    },
+    {
+      "cluster_id": "remya_176",
+      "index": 176
+    },
+    {
+      "cluster_id": "remya_178",
+      "index": 178
+    },
+    {
+      "cluster_id": "remya_201",
+      "index": 201
+    },
+    {
+      "cluster_id": "remya_202",
+      "index": 202
+    },
+    {
+      "cluster_id": "remya_208",
+      "index": 208
+    },
+    {
+      "cluster_id": "remya_215",
+      "index": 215
+    },
+    {
+      "cluster_id": "remya_224",
+      "index": 224
+    },
+    {
+      "cluster_id": "remya_230",
+      "index": 230
+    },
+    {
+      "cluster_id": "remya_231",
+      "index": 231
+    },
+    {
+      "cluster_id": "remya_232",
+      "index": 232
+    },
+    {
+      "cluster_id": "remya_295",
+      "index": 295
+    },
+    {
+      "cluster_id": "remya_299",
+      "index": 299
+    },
+    {
+      "cluster_id": "remya_301",
+      "index": 301
+    },
+    {
+      "cluster_id": "remya_302",
+      "index": 302
+    },
+    {
+      "cluster_id": "remya_311",
+      "index": 311
+    },
+    {
+      "cluster_id": "remya_321",
+      "index": 321
+    },
+    {
+      "cluster_id": "remya_326",
+      "index": 326
+    },
+    {
+      "cluster_id": "remya_359",
+      "index": 359
+    },
+    {
+      "cluster_id": "remya_360",
+      "index": 360
+    },
+    {
+      "cluster_id": "remya_383",
+      "index": 383
+    },
+    {
+      "cluster_id": "remya_389",
+      "index": 389
+    },
+    {
+      "cluster_id": "remya_390",
+      "index": 390
+    },
+    {
+      "cluster_id": "remya_391",
+      "index": 391
+    },
+    {
+      "cluster_id": "remya_392",
+      "index": 392
+    },
+    {
+      "cluster_id": "remya_402",
+      "index": 402
+    },
+    {
+      "cluster_id": "remya_404",
+      "index": 404
+    },
+    {
+      "cluster_id": "remya_455",
+      "index": 455
+    },
+    {
+      "cluster_id": "remya_456",
+      "index": 456
+    },
+    {
+      "cluster_id": "remya_462",
+      "index": 462
+    },
+    {
+      "cluster_id": "remya_477",
+      "index": 477
+    },
+    {
+      "cluster_id": "remya_482",
+      "index": 482
+    },
+    {
+      "cluster_id": "remya_487",
+      "index": 487
+    },
+    {
+      "cluster_id": "remya_489",
+      "index": 489
+    },
+    {
+      "cluster_id": "remya_492",
+      "index": 492
+    }
+  ],
+  "summary": {
+    "tseng": {
+      "denominator": 20,
+      "state_counts": {
+        "pipeline_error": 0,
+        "abstained_to_review": 20,
+        "released_incorrect": 0,
+        "released_correct": 0
+      },
+      "state_proportions": {
+        "pipeline_error": 0.0,
+        "abstained_to_review": 1.0,
+        "released_incorrect": 0.0,
+        "released_correct": 0.0
+      },
+      "release_coverage": 0.0,
+      "released_error_risk": null,
+      "stratum_counts": {
+        "normal": 12,
+        "numerical_abnormality": 4,
+        "structural_abnormality": 4
+      },
+      "n_gt": 919,
+      "n_pred": 1019,
+      "det_tp": 658,
+      "det_fp": 361,
+      "det_fn": 261,
+      "class_tp": 141,
+      "class_fp": 878,
+      "class_fn": 778,
+      "det_f1_at_0_50": 0.6790505675954592,
+      "matched_box_24class_accuracy": 0.21428571428571427,
+      "raw_box_wcr_count": 0,
+      "raw_box_wcr_rate": 0.0,
+      "predicted_object_count_distribution": {
+        "36": 2,
+        "39": 2,
+        "40": 1,
+        "43": 1,
+        "46": 1,
+        "47": 1,
+        "48": 1,
+        "50": 2,
+        "51": 1,
+        "52": 3,
+        "57": 1,
+        "58": 1,
+        "61": 1,
+        "81": 2
+      },
+      "geometry_assessed_count": 20,
+      "spreads_with_hard_violation": 19,
+      "spread_hard_geometry_violation_rate": 0.95,
+      "assessed_spread_hard_geometry_violation_rate": 0.95,
+      "stage_a_halt_count": 0,
+      "receipt_verified_count": 20,
+      "prior_free_asserted_count": 20,
+      "candidate_checks": 48912,
+      "clipped_box_count": 0,
+      "abnormal_count": 8,
+      "false_normal_releases": 0,
+      "false_normal_release_rate": 0.0,
+      "false_normal_release_clopper_pearson_95": [
+        0.0,
+        0.3694166475528192
+      ]
+    },
+    "remya": {
+      "denominator": 50,
+      "state_counts": {
+        "pipeline_error": 0,
+        "abstained_to_review": 12,
+        "released_incorrect": 30,
+        "released_correct": 8
+      },
+      "state_proportions": {
+        "pipeline_error": 0.0,
+        "abstained_to_review": 0.24,
+        "released_incorrect": 0.6,
+        "released_correct": 0.16
+      },
+      "release_coverage": 0.76,
+      "released_error_risk": 0.7894736842105263,
+      "pair_metric_denominator": 38,
+      "positive_shared_gt_released": 38,
+      "released_with_nonempty_prediction_intersection": 1,
+      "inputs_with_hard_violation_in_ranked_two_mask_candidates": 10,
+      "hard_candidate_input_rate": 0.2,
+      "mean_pair_min_iou": 0.5796793167276213,
+      "mean_pair_mean_iou": 0.6730233207740732,
+      "mean_shared_overlap_dice": 0.02282569929179192,
+      "mean_shared_union_coverage": 0.9813853256265052,
+      "mean_shared_overlap_dice_positive_gt": 0.02282569929179192,
+      "mean_shared_union_coverage_positive_gt": 0.9813853256265052
+    }
+  }
+}

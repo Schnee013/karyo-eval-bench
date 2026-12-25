@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "non_clinical_zero_phi": true,
   "cohorts": [
     {
@@ -13,10 +13,14 @@
         "homolog_class_24"
       ],
       "hygiene_rules": {
-        "masked_upstream_error_labels": [-1, 119],
+        "masked_upstream_error_labels": [
+          -1,
+          119
+        ],
         "centromere_or_polarity_scored": false
       },
-      "primary_endpoint": "whole_spread_exact_class_multiset_wcr_iou_0.80"
+      "primary_endpoint": "whole_spread_exact_class_multiset_wcr_iou_0.80",
+      "phase0_evaluated": false
     },
     {
       "cohort_id": "tseng_cil_54816",
@@ -32,9 +36,61 @@
       ],
       "hygiene_rules": {
         "disable_cil_empirical_priors": true,
-        "centromere_or_polarity_scored": false
+        "centromere_or_polarity_scored": false,
+        "excluded_filename_prefixes": [
+          "103",
+          "104",
+          "105",
+          "unknow"
+        ],
+        "eligible_filename_prefixes": [
+          "106",
+          "107",
+          "108",
+          "109",
+          "110"
+        ],
+        "excluded_unlisted_count": 6,
+        "grouping_method": "Remove a terminal _1, then the final spread digit. Require uniqueness for this key and the original first six digits. The public archive supplies no image-to-fetus map, so the keys are filename heuristics.",
+        "stratum_priority": [
+          "numerical_abnormality",
+          "structural_abnormality",
+          "normal"
+        ],
+        "stratum_counts": {
+          "normal": 176,
+          "numerical_abnormality": 10,
+          "structural_abnormality": 14
+        },
+        "smoke_stratum_counts": {
+          "normal": 12,
+          "numerical_abnormality": 4,
+          "structural_abnormality": 4
+        },
+        "xml_boxes_clipped_in_source": 77,
+        "class_normalization": "Remove the Denver group letter from A1–G22. Preserve X and Y.",
+        "clipping_rule": "Clamp XML coordinates to [0, width] and [0, height] before constructing xywh boxes."
       },
-      "primary_endpoint": "cross_stain_box_wcr_iou_0.50_and_anomaly_deferral_recall"
+      "primary_endpoint": "cross_stain_box_wcr_iou_0.50_and_anomaly_deferral_recall",
+      "phase0_evaluated": true,
+      "dataset_doi": "10.7295/W9CIL54816",
+      "dataset_url": "https://www.cellimagelibrary.org/images/54816",
+      "attribution": [
+        "Chien-Hsing Lu",
+        "Chih-En Kuo",
+        "Jenn-Jhy Tseng"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "archive": {
+        "url": "https://cildata.crbs.ucsd.edu/media/images/54816/54816.zip",
+        "path": "tseng_cil_54816/54816.zip",
+        "size_bytes": 1040054228,
+        "sha256": "bde7f9469a960e8147c87132b344d1375615f8442433b363b3106d50398692b2"
+      },
+      "extraction_root": "tseng_cil_54816/extracted",
+      "selection_file": "tseng_phase0_200_manifest.csv",
+      "smoke_count": 20,
+      "selection_sha256": "69256c607329f2a8623d59d7f43e4edd5d46e4ed8d56236618692799fbb3c394"
     },
     {
       "cohort_id": "remya_overlap_v1",
@@ -49,9 +105,97 @@
         "shared_overlap_mask"
       ],
       "hygiene_rules": {
-        "centromere_or_polarity_scored": false
+        "centromere_or_polarity_scored": false,
+        "label_decoding": {
+          "distance": "squared Euclidean RGB",
+          "prototype_order": [
+            [
+              "white",
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            [
+              "red",
+              [
+                255,
+                0,
+                0
+              ]
+            ],
+            [
+              "green",
+              [
+                0,
+                255,
+                0
+              ]
+            ],
+            [
+              "blue",
+              [
+                0,
+                0,
+                255
+              ]
+            ]
+          ],
+          "ties": "first prototype in order",
+          "chrom1": [
+            "red",
+            "blue"
+          ],
+          "chrom2": [
+            "green",
+            "blue"
+          ],
+          "shared_overlap": [
+            "blue"
+          ]
+        }
       },
-      "primary_endpoint": "permutation_invariant_pairwise_min_iou_0.80_and_overlap_dice"
+      "primary_endpoint": "permutation_invariant_pairwise_min_iou_0.80_and_overlap_dice",
+      "phase0_evaluated": true,
+      "dataset_doi": "10.17632/h5b3zbtw8v.1",
+      "dataset_url": "https://data.mendeley.com/datasets/h5b3zbtw8v/1",
+      "attribution": [
+        "Remya R S",
+        "Gopakumar C",
+        "Hariharan S",
+        "Hari Prasad"
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "archive": {
+        "url": "https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/1",
+        "path": "remya_v1/h5b3zbtw8v-1.zip",
+        "size_bytes": 16408026,
+        "sha256": "a6a635cd1bdb7a14b8f398e4f2098cbcf4992fc6702c13b4c0d1c2d715d2ec6e"
+      },
+      "selection_file": "remya_phase0_500_manifest.csv",
+      "smoke_count": 50,
+      "array_archive": {
+        "path": "remya_v1/Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset/crossing_touching_G banded chromsome_data.npz",
+        "zip_member": "Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset/crossing_touching_G banded chromsome_data.npz",
+        "size_bytes": 17381460,
+        "sha256": "5498c5bebbc5284da2ca2ef36c1b3d67c36307be9cc3a79613716f4d982f00a4",
+        "shape": [
+          500,
+          256,
+          256,
+          3
+        ],
+        "slice_dtype": "<f4",
+        "slice_order": "C",
+        "image_member": "arr_0.npy",
+        "label_member": "arr_1.npy"
+      },
+      "selection_sha256": "efb7a7a703c14bcccc4701bff7df2f7855fcc4523592b8f274827031491acdad"
     }
-  ]
+  ],
+  "benchmark_version": "0.2.0",
+  "baseline": "B0",
+  "sampling_seed": 20261225,
+  "engine": "karyo_studio v2"
 }

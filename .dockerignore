@@ -1,0 +1,13 @@
+**
+!karyo_eval_bench/
+!karyo_eval_bench/*.py
+!schemas/
+!schemas/*.json
+!manifests/
+!manifests/*.json
+!manifests/*.csv
+!baselines/
+!baselines/phase0_b0_prior_free/
+!baselines/phase0_b0_prior_free/*.csv
+!baselines/phase0_b0_prior_free/*.json
+!baselines/phase0_b0_prior_free/*.jsonl
